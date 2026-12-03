@@ -17,6 +17,9 @@ COPY mariadb.repo /etc/yum.repos.d/mariadb.repo
 RUN dnf install -y MariaDB-server MariaDB-client git
 RUN dnf install -y php-pecl-apcu
 
+# enable post-quantum TLS key exchange (X25519MLKEM768)
+RUN update-crypto-policies --set DEFAULT:PQ
+
 # download Drupal management tools
 WORKDIR /build
 RUN wget https://getcomposer.org/installer && php installer && rm -f installer && mv composer.phar /usr/local/bin/composer
